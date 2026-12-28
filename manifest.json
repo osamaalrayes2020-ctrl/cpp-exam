@@ -1,0 +1,11 @@
+{
+  "name": "اختبار C++ — 50 سؤال",
+  "short_name": "اختبار C++",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#14213b"
+}
