@@ -307,7 +307,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   renderQuestions();
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  const resumable = saved && Array.isArray(saved.answers) && saved.endAt > Date.now() + 1000;
+  const hasSaved = saved && Array.isArray(saved.answers) && typeof saved.endAt === 'number';
+  const resumable = hasSaved && saved.endAt > Date.now() + 1000;
+  const expiredWhileClosed = hasSaved && saved.endAt <= Date.now();
+  if (expiredWhileClosed) {
+    answers = saved.answers;
+    endAt = saved.endAt;
+    submitted = true;
+    clearSaved();
+    showResult(true);
+    return;
+  }
   if (resumable) {
     answers = saved.answers;
     endAt = saved.endAt;
